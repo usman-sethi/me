@@ -16,6 +16,12 @@ interface ProjectFormProps {
 
 export function ProjectForm({ action, defaultValues, submitLabel }: ProjectFormProps) {
   const [state, formAction, pending] = useActionState(action, initialState);
+  const imageData =
+    typeof defaultValues?.image === "object" && defaultValues.image !== null
+      ? defaultValues.image
+      : undefined;
+  const imageSrc = imageData?.src ?? (typeof defaultValues?.image === "string" ? defaultValues.image : undefined);
+  const imageAlt = imageData?.alt ?? defaultValues?.imageAlt;
 
   return (
     <form action={formAction} className="flex max-w-2xl flex-col gap-6">
@@ -30,7 +36,7 @@ export function ProjectForm({ action, defaultValues, submitLabel }: ProjectFormP
       <Field
         label="Short description"
         name="shortDescription"
-        defaultValue={defaultValues?.shortDescription}
+        defaultValue={defaultValues?.shortDescription ?? defaultValues?.description}
         errors={state.errors}
       />
 
@@ -53,7 +59,7 @@ export function ProjectForm({ action, defaultValues, submitLabel }: ProjectFormP
       <Field
         label="Technologies"
         name="technologies"
-        defaultValue={defaultValues?.technologies?.join(", ")}
+        defaultValue={(defaultValues?.technologies ?? defaultValues?.tech ?? []).join(", ")}
         errors={state.errors}
         hint="Comma-separated, e.g. React, Node.js, MongoDB"
       />
@@ -75,16 +81,26 @@ export function ProjectForm({ action, defaultValues, submitLabel }: ProjectFormP
         </select>
       </div>
 
-      <ImageUploader name="imageSrc" defaultValue={defaultValues?.image?.src} />
+      <ImageUploader name="imageSrc" defaultValue={imageSrc} />
       <Field
         label="Image alt text"
         name="imageAlt"
-        defaultValue={defaultValues?.image?.alt}
+        defaultValue={imageAlt}
         errors={state.errors}
       />
 
-      <Field label="GitHub URL" name="githubUrl" defaultValue={defaultValues?.githubUrl} errors={state.errors} />
-      <Field label="Live URL" name="liveUrl" defaultValue={defaultValues?.liveUrl} errors={state.errors} />
+      <Field
+        label="GitHub URL"
+        name="githubUrl"
+        defaultValue={defaultValues?.githubUrl ?? defaultValues?.github}
+        errors={state.errors}
+      />
+      <Field
+        label="Live URL"
+        name="liveUrl"
+        defaultValue={defaultValues?.liveUrl ?? defaultValues?.live}
+        errors={state.errors}
+      />
 
       <div className="flex gap-6">
         <label className="flex items-center gap-2 text-small text-ink">

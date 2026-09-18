@@ -11,7 +11,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const project = getProjectBySlug(slug);
 
   const title = project?.title ?? "Project";
-  const technologies = project?.technologies.slice(0, 5) ?? [];
+  const technologies: string[] = project?.tech?.slice(0, 5) ?? [];
 
   return new ImageResponse(
     (

@@ -87,17 +87,28 @@ export function breadcrumbSchema(items: { name: string; path: string }[]) {
 }
 
 export function projectSchema(project: Project) {
+  const technologies = project.tech ?? project.technologies ?? [];
+  const imageUrl =
+    typeof project.image === "string"
+      ? project.image
+      : project.image?.src
+        ? project.image.src
+        : "";
+  const liveUrl = project.live ?? project.liveUrl;
+  const githubUrl = project.github ?? project.githubUrl;
+  const shortDescription = project.shortDescription ?? project.description;
+
   return {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
     name: project.seoTitle ?? project.title,
-    description: project.seoDescription ?? project.shortDescription,
+    description: project.seoDescription ?? shortDescription,
     url: `${SITE_CONFIG.url}/projects/${project.slug}`,
-    image: `${SITE_CONFIG.url}${project.image.src}`,
-    ...(project.liveUrl ? { sameAs: project.liveUrl } : {}),
-    ...(project.githubUrl ? { codeRepository: project.githubUrl } : {}),
-    keywords: project.technologies.join(", "),
-    technologies: project.technologies,
+    image: imageUrl ? `${SITE_CONFIG.url}${imageUrl}` : undefined,
+    ...(liveUrl ? { sameAs: liveUrl } : {}),
+    ...(githubUrl ? { codeRepository: githubUrl } : {}),
+    keywords: technologies.join(", "),
+    technologies,
     category: project.category,
     inLanguage: "en-US",
     author: {
@@ -110,9 +121,9 @@ export function projectSchema(project: Project) {
       name: SITE_CONFIG.name,
       url: SITE_CONFIG.url,
     },
-    dateCreated: project.createdAt,
-    dateModified: project.updatedAt,
-    datePublished: project.createdAt,
+    ...(project.createdAt ? { dateCreated: project.createdAt } : {}),
+    ...(project.updatedAt ? { dateModified: project.updatedAt } : {}),
+    ...(project.createdAt ? { datePublished: project.createdAt } : {}),
   };
 }
 

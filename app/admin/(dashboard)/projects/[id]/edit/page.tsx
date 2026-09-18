@@ -32,7 +32,14 @@ export default async function EditProjectPage({
             description: project.description,
             technologies: project.technologies,
             category: project.category,
-            image: project.image,
+            image:
+              typeof project.image === "string"
+                ? project.image
+                : {
+                  src: project.image?.src,
+                  alt: project.image?.alt,
+                },
+            imageAlt: typeof project.image === "string" ? undefined : project.image?.alt,
             githubUrl: project.githubUrl,
             liveUrl: project.liveUrl,
             featured: project.featured,
