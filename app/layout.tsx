@@ -26,6 +26,13 @@ const jetBrainsMono = JetBrains_Mono({
 
 const FAVICON_URL = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXEPQYzQFspjQ80XObvlOBOkIYgXEzHE-O2aVb8F2IeQ&s=10";
 
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  userScalable: true,
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
   title: {
@@ -33,20 +40,23 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_CONFIG.name}`,
   },
   description: SITE_CONFIG.shortBio,
+  applicationName: SITE_CONFIG.name,
   icons: {
     icon: FAVICON_URL,
     shortcut: FAVICON_URL,
     apple: FAVICON_URL,
   },
   keywords: [
+    "Usman Sethi",
+    "Usman Sethi portfolio",
     "Full Stack Developer",
     "Web Developer",
     "MERN Stack",
-    "Next.js",
-    "React",
-    "Node.js",
-    "MongoDB",
-    "TypeScript",
+    "Next.js developer",
+    "React developer",
+    "Node.js developer",
+    "MongoDB developer",
+    "TypeScript developer",
     "Web Design",
     "Portfolio",
   ],
@@ -57,12 +67,6 @@ export const metadata: Metadata = {
     email: false,
     telephone: false,
     address: false,
-  },
-  viewport: {
-    width: "device-width",
-    initialScale: 1,
-    maximumScale: 5,
-    userScalable: true,
   },
   alternates: { canonical: "/" },
   robots: {
