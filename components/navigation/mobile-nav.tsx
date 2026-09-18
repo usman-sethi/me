@@ -15,14 +15,12 @@ export function MobileNav() {
   const panelRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
-  // Close on route change. Adjusted during render (React's documented
-  // pattern for "reset state when a prop changes") rather than in an
-  // effect, which would cost an extra render pass — see
-  // https://react.dev/learn/you-might-not-need-an-effect
-  const [prevPathname, setPrevPathname] = useState(pathname);
-  if (pathname !== prevPathname) {
-    setPrevPathname(pathname);
-    if (open) setOpen(false);
+  const [previousPathname, setPreviousPathname] = useState(pathname);
+  if (pathname !== previousPathname) {
+    setPreviousPathname(pathname);
+    if (open) {
+      setOpen(false);
+    }
   }
 
   // Lock body scroll, trap focus, and close on Escape while open.
@@ -119,10 +117,11 @@ export function MobileNav() {
                     <Link
                       key={item.href}
                       href={item.href}
+                      onClick={() => setOpen(false)}
                       aria-current={isActive ? "page" : undefined}
                       className={cn(
-                        "rounded-md px-3 py-3 text-lg",
-                        isActive ? "bg-paper text-ink" : "text-muted",
+                        "rounded-md px-3 py-3 text-lg transition-colors duration-150",
+                        isActive ? "bg-paper text-ink" : "text-muted hover:text-ink",
                       )}
                     >
                       {item.label}
@@ -133,6 +132,7 @@ export function MobileNav() {
               <div className="mt-auto flex flex-col gap-3 pt-8">
                 <Link
                   href="/contact"
+                  onClick={() => setOpen(false)}
                   className="rounded-md bg-primary px-4 py-3 text-center text-sm font-medium text-primary-foreground"
                 >
                   Get in touch

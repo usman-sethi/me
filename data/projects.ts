@@ -16,12 +16,33 @@ export type Project = {
 
 const projects: Project[] = [
   {
+    slug: "thescents",
+    title: "TheScents",
+    description: "A freelance fragrance storefront and SEO-focused brand experience designed to turn organic traffic into conversions.",
+    longDescription:
+      "TheScents is a freelance project built with a strong focus on brand presentation, search discoverability, and conversion-driven shopping flow. The experience combines luxury product storytelling, clean merchandising, and SEO structure to make the brand feel premium while remaining easy to find and explore online.",
+    image: "/projects/thescents.png",
+    imageAlt: "TheScents fragrance storefront and SEO-focused brand landing page built by Usman Sethi",
+    tech: ["Next.js", "TypeScript", "SEO", "Tailwind CSS", "Vercel"],
+    features: [
+      "SEO-focused landing pages",
+      "Luxury fragrance branding",
+      "Product-first storefront UX",
+      "Responsive conversion flow",
+      "Structured metadata and discoverability",
+    ],
+    live: "https://thescents.vercel.app",
+    category: "Freelance",
+    year: "2025",
+    featured: true,
+  },
+  {
     slug: "glass-cloud",
     title: "Glass Cloud",
     description: "A secure cloud storage platform for uploading, managing, and organizing photos, videos, and files.",
     longDescription:
       "Glass Cloud is a modern cloud storage platform built around practical file management and clear account flows. It focuses on secure uploads, responsive media organization, and a streamlined dashboard experience for users who need dependable document and media storage.",
-    image: "/projects/placeholder-one.svg",
+    image: "/projects/glasscloud.png",
     imageAlt: "Glass Cloud secure cloud storage dashboard built by Usman Sethi",
     tech: ["React", "Firebase", "Tailwind CSS", "Node.js"],
     features: [
@@ -42,7 +63,7 @@ const projects: Project[] = [
     description: "An AI-powered chatbot platform designed for natural conversations and interactive AI experiences.",
     longDescription:
       "Paradox Chatbot is an AI-powered conversational experience built with a clear emphasis on usability and conversational flow. The interface supports messaging, intelligent responses, and responsive interactions for users exploring AI-driven communication.",
-    image: "/projects/placeholder-two.svg",
+    image: "/projects/paradoxchatbot.png",
     imageAlt: "Paradox Chatbot AI application built by Usman Sethi",
     tech: ["Next.js", "TypeScript", "OpenAI API", "Tailwind CSS"],
     features: [
@@ -55,7 +76,6 @@ const projects: Project[] = [
     live: "https://paradox-chatbot.vercel.app/",
     category: "AI",
     year: "2026",
-    featured: true,
   },
   {
     slug: "para-starkchat",
@@ -63,7 +83,7 @@ const projects: Project[] = [
     description: "A real-time chat platform with authentication, profile management, and online user presence.",
     longDescription:
       "Para-StarkChat is a real-time communication platform designed for quick, social messaging experiences. It combines authentication, profile customization, and online presence to create a complete chat experience with a modern and responsive interface.",
-    image: "/projects/placeholder-one.svg",
+    image: "/projects/paradoxsong.png",
     imageAlt: "Para-StarkChat real-time messaging application built by Usman Sethi",
     tech: ["TypeScript", "Node.js", "Express.js", "Socket.IO", "React", "MongoDB"],
     features: [
@@ -76,67 +96,6 @@ const projects: Project[] = [
     live: "https://para-starkchat.vercel.app/",
     category: "Full Stack",
     year: "2026",
-    featured: true,
-  },
-  {
-    slug: "paradox-musico",
-    title: "Paradox Musico",
-    description: "A modern music streaming platform for discovering, uploading, and listening to songs.",
-    longDescription:
-      "Paradox Musico is a media-focused platform for browsing, uploading, and playing music. The project prioritizes a polished player experience and responsive layouts for discovering audio content in a clean, modern interface.",
-    image: "/projects/placeholder-two.svg",
-    imageAlt: "Paradox Musico music streaming platform built by Usman Sethi",
-    tech: ["React", "Express.js", "MongoDB", "Redux"],
-    features: [
-      "Music uploads",
-      "Audio playback",
-      "Playlist experience",
-      "Responsive music UI",
-      "Content discovery",
-    ],
-    live: "https://paradox-songs.vercel.app/",
-    category: "Full Stack",
-    year: "2026",
-  },
-  {
-    slug: "jahan-scents",
-    title: "Jahan Scents",
-    description: "A luxury perfume e-commerce website for browsing fragrance collections and shopping online.",
-    longDescription:
-      "Jahan Scents is a premium fragrance storefront designed with a refined product-first experience. It emphasizes product discovery, curated collections, and polished layouts that create a sense of luxury and ease across devices.",
-    image: "/projects/placeholder-one.svg",
-    imageAlt: "Jahan Scents luxury perfume e-commerce website built by Usman Sethi",
-    tech: ["React", "TypeScript", "Tailwind CSS", "Vite", "Vercel"],
-    features: [
-      "Luxury product browsing",
-      "Collection-based shopping",
-      "Responsive storefront UI",
-      "E-commerce experience",
-      "Fast product discovery",
-    ],
-    live: "https://jahan-scents.vercel.app/",
-    category: "E-Commerce",
-    year: "2026",
-  },
-  {
-    slug: "amr-fragrances",
-    title: "AMR Fragrances",
-    description: "A full-stack luxury perfume e-commerce platform with product management and shopping flows.",
-    longDescription:
-      "AMR Fragrances is a full-stack commerce experience designed for premium fragrance brands. It combines a polished storefront with product management features and a responsive administrative layer for handling listings and content.",
-    image: "/projects/placeholder-two.svg",
-    imageAlt: "AMR Fragrances luxury perfume e-commerce website built by Usman Sethi",
-    tech: ["React", "TypeScript", "Tailwind CSS", "Node.js", "MongoDB"],
-    features: [
-      "Luxury dark theme",
-      "Admin product management",
-      "Category-driven browsing",
-      "Shopping experience",
-      "Responsive storefront",
-    ],
-    live: "https://amr-frangrances.vercel.app/",
-    category: "E-Commerce",
-    year: "2026",
   },
   {
     slug: "luna-cafe",
@@ -144,7 +103,7 @@ const projects: Project[] = [
     description: "A modern café website featuring a menu, coffee collection, reservations, and smooth visual interactions.",
     longDescription:
       "Luna Café is a hospitality-focused website built around inviting browsing and a strong visual identity. The project pairs elegant product storytelling with menu discovery and reservation flows to deliver a polished café experience.",
-    image: "/projects/placeholder-one.svg",
+    image: "/projects/lunacafe.png",
     imageAlt: "Luna Café modern restaurant website built by Usman Sethi",
     tech: ["React", "Vite", "Tailwind CSS", "Framer Motion"],
     features: [
