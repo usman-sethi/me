@@ -8,7 +8,12 @@ export function personSchema() {
     name: SITE_CONFIG.name,
     url: SITE_CONFIG.url,
     jobTitle: SITE_CONFIG.role,
-    image: `${SITE_CONFIG.url}/usman-sethi-portrait.jpeg`,
+    image: {
+      "@type": "ImageObject",
+      url: `${SITE_CONFIG.url}/usman-sethi-portrait.jpeg`,
+      contentUrl: `${SITE_CONFIG.url}/usman-sethi-portrait.jpeg`,
+      caption: "Usman Sethi, full stack web developer",
+    },
     description: SITE_CONFIG.shortBio,
     alumniOf: {
       "@type": "CollegeOrUniversity",
@@ -27,6 +32,50 @@ export function personSchema() {
       "REST APIs",
       "Web Design",
     ],
+  };
+}
+
+export const HOME_FAQS = [
+  {
+    question: "Who is Usman Sethi?",
+    answer:
+      "Usman Sethi is a full stack web developer and student at the University of Peshawar who builds web applications with the MERN stack and Next.js.",
+  },
+  {
+    question: "What does Usman Sethi do?",
+    answer:
+      "Usman Sethi designs and builds modern web projects, with a focus on React, Next.js, Node.js, MongoDB, TypeScript, and user-focused interfaces.",
+  },
+  {
+    question: "What technologies does Usman Sethi use?",
+    answer:
+      "Usman Sethi works with JavaScript, TypeScript, React, Next.js, Node.js, Express, MongoDB, Tailwind CSS, Git, and GitHub.",
+  },
+] as const;
+
+export function profilePageSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    mainEntity: personSchema(),
+    url: SITE_CONFIG.url,
+    name: `${SITE_CONFIG.name} | ${SITE_CONFIG.role}`,
+    description: SITE_CONFIG.shortBio,
+  };
+}
+
+export function faqPageSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: HOME_FAQS.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
   };
 }
 
