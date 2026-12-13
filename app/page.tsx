@@ -31,6 +31,14 @@ export const metadata: Metadata = {
     siteName: SITE_CONFIG.name,
     type: "website",
     locale: "en_US",
+    images: [
+      {
+        url: "/usman-sethi-portrait.jpeg",
+        width: 1125,
+        height: 967,
+        alt: "Usman Sethi, full stack web developer",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
@@ -38,6 +46,7 @@ export const metadata: Metadata = {
     description:
       "Portfolio of Usman Sethi — full stack web developer building with Next.js, React, Node.js, and MongoDB.",
     creator: "@usmansethi",
+    images: ["/usman-sethi-portrait.jpeg"],
   },
 };
 

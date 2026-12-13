@@ -8,7 +8,7 @@ export function personSchema() {
     name: SITE_CONFIG.name,
     url: SITE_CONFIG.url,
     jobTitle: SITE_CONFIG.role,
-    image: `${SITE_CONFIG.url}/avatar.png`,
+    image: `${SITE_CONFIG.url}/usman-sethi-portrait.jpeg`,
     description: SITE_CONFIG.shortBio,
     alumniOf: {
       "@type": "CollegeOrUniversity",

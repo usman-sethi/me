@@ -1,6 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
 
-import { DependencyGraph } from "@/components/hero/dependency-graph";
 import { MagneticButton } from "@/components/cursor/magnetic-button";
 import { SITE_CONFIG } from "@/lib/constants";
 
@@ -60,8 +60,21 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="mx-auto aspect-square w-full max-w-md rounded-lg border border-border bg-surface p-4">
-        <DependencyGraph />
+      <div className="mx-auto w-full max-w-md">
+        <figure className="overflow-hidden rounded-lg border border-border bg-surface p-3 shadow-sm">
+          <Image
+            src="/usman-sethi-portrait.jpeg"
+            alt="Usman Sethi, full stack web developer and University of Peshawar student"
+            width={1125}
+            height={967}
+            priority
+            sizes="(max-width: 768px) 100vw, 448px"
+            className="aspect-[1.16] w-full rounded-md object-cover object-center"
+          />
+          <figcaption className="px-1 pb-1 pt-3 text-sm text-muted">
+            Usman Sethi — full stack web developer building with the MERN stack and Next.js.
+          </figcaption>
+        </figure>
       </div>
     </section>
   );

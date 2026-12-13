@@ -89,12 +89,21 @@ export const metadata: Metadata = {
     siteName: SITE_CONFIG.name,
     type: "website",
     locale: "en_US",
+    images: [
+      {
+        url: "/usman-sethi-portrait.jpeg",
+        width: 1125,
+        height: 967,
+        alt: "Usman Sethi, full stack web developer",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${SITE_CONFIG.name} — ${SITE_CONFIG.role}`,
     description: SITE_CONFIG.shortBio,
     creator: "@usmansethi",
+    images: ["/usman-sethi-portrait.jpeg"],
   },
   verification: {
     google: "2e3NOcKTJAulZ8lFWh_9xPqmfN5Nu5HCwSd7vB5Q2sE",
